@@ -13,7 +13,7 @@ Turn a one-off script into a small, tested and configurable Python package that 
 
 
 ## Grading rubric:
-Package structure and entry point: 5
-Config and secrets handled correctly: 5
-Logging and error handling: 5
-Meaningful tests including PySpark: 10
+- Package structure and entry point: 5
+- Config and secrets handled correctly: 5
+- Logging and error handling: 5
+- Meaningful tests including PySpark: 10
