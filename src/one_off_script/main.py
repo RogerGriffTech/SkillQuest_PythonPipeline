@@ -1,11 +1,21 @@
+import logging
 from pyspark.sql import SparkSession
 from one_off_script.config import load_config
+from one_off_script.logging_config import setup_logging
+
+logger = logging.getLogger(__name__)
 
 
 def main():
-    # Load config variables from config file
-    config = load_config()
+    # Start logging
+    setup_logging()
+    logger.info("Pipeline started")
 
+    # Load environment configuration
+    config = load_config()
+    logger.info("Configuration loaded")
+
+    # Initialize Spark
     spark = (
         SparkSession.builder
         .appName("CustomerTransactionETL")
@@ -13,6 +23,10 @@ def main():
         .getOrCreate()
     )
 
+    logger.info("Spark session initialized")
+
+    
+    logger.info("Reading source transactions")
     # Read from source
     transactions = (
         spark.read
@@ -21,7 +35,9 @@ def main():
         .csv(config["input_path"])
     )
 
-    # Remove dupes based on trans_id
+    # Remove dupes based on transaction_id
+    logger.info("Deduplicating transactions")
+
     processed_transactions = (
         transactions
         .dropDuplicates(["transaction_id"])
@@ -36,13 +52,22 @@ def main():
 
     processed_transactions.show(truncate=False)
 
+    # Write output to Parquet
+    logger.info("Writing processed transactions")
+
     (
         processed_transactions.write
         .mode("overwrite")
-        .parquet(config["output_path"]) # Write output to parquet
+        .parquet(config["output_path"])
     )
 
-    spark.stop() # Terminate the spark session at end of program
+    logger.info("Processed transactions written successfully")
+
+    # Terminate the Spark session
+    spark.stop()
+    logger.info("Spark session terminated")
+
+    logger.info("Pipeline completed successfully")
 
 
 if __name__ == "__main__":
