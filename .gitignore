@@ -23,4 +23,3 @@ dist/
 # Spark-generated files
 spark-warehouse/
 metastore_db/
-derby.log
