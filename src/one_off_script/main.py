@@ -1,8 +1,11 @@
 from pyspark.sql import SparkSession
-from pyspark.sql.functions import col
+from one_off_script.config import load_config
 
 
 def main():
+    # Load config variables from config file
+    config = load_config()
+
     spark = (
         SparkSession.builder
         .appName("CustomerTransactionETL")
@@ -15,7 +18,7 @@ def main():
         spark.read
         .option("header", True)
         .option("inferSchema", True)
-        .csv("Python for data engineerin_ a testable pipeline module/SkillQuest_PythonPipeline/data/transactions.csv")
+        .csv(config["input_path"])
     )
 
     # Remove dupes based on trans_id
@@ -36,7 +39,7 @@ def main():
     (
         processed_transactions.write
         .mode("overwrite")
-        .parquet("Python for data engineerin_ a testable pipeline module/SkillQuest_PythonPipeline/output/processed_transactions") # Write out to parquet
+        .parquet(config["output_path"]) # Write output to parquet
     )
 
     spark.stop() # Terminate the spark session at end of program
