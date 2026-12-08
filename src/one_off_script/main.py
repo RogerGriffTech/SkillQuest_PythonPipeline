@@ -85,6 +85,7 @@ def main():
                 return 1
 
     logger.info("Pipeline completed successfully")
+    return 0
 
 
 if __name__ == "__main__":
