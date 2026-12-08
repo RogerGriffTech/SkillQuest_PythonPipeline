@@ -15,7 +15,7 @@ def main():
         spark.read
         .option("header", True)
         .option("inferSchema", True)
-        .csv("Python for data engineerin_ a testable pipeline module/one-off-pipeline/data/transactions.csv")
+        .csv("Python for data engineerin_ a testable pipeline module/SkillQuest_PythonPipeline/data/transactions.csv")
     )
 
     # Remove dupes based on trans_id
@@ -36,7 +36,7 @@ def main():
     (
         processed_transactions.write
         .mode("overwrite")
-        .parquet("output/processed_transactions") # Write out to parquet
+        .parquet("Python for data engineerin_ a testable pipeline module/SkillQuest_PythonPipeline/output/processed_transactions") # Write out to parquet
     )
 
     spark.stop() # Terminate the spark session at end of program
