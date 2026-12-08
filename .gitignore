@@ -1,1 +1,26 @@
-outputs/
+# Pipeline output
+output/
+
+# Python cache files
+__pycache__/
+*.pyc
+
+# Virtual environments
+.venv/
+venv/
+
+# Environment configuration and secrets
+.env
+
+# Pytest cache
+.pytest_cache/
+
+# Python package build artifacts
+*.egg-info/
+build/
+dist/
+
+# Spark-generated files
+spark-warehouse/
+metastore_db/
+derby.log
