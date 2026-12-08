@@ -1,0 +1,11 @@
+transaction_id,customer_id,transaction_date,amount,status
+T001,101,2026-12-01,150.00,completed
+T002,102,2026-12-01,250.00,completed
+T003,103,2026-12-02,75.00,pending
+T004,101,2026-12-02,300.00,completed
+T005,104,2026-12-03,125.00,completed
+T006,105,2026-12-03,80.00,completed
+T007,106,2026-12-04,42.50,completed
+T008,102,2026-12-04,99.99,pending
+T002,102,2026-12-01,250.00,completed
+T005,104,2026-12-03,125.00,completed
